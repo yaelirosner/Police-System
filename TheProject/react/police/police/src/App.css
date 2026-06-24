@@ -1,0 +1,53 @@
+:root {
+  --bg-dark: #0A192F;
+  --panel-glass: rgba(17, 34, 64, 0.7);
+  --cyber-blue: #64ffda; /* כחול ניאון */
+  --alert-red: #ff4d4d;
+  --text-main: #e6f1ff;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  font-family: var(--font-mono);
+  margin: 0;
+}
+
+/* Glassmorphism Effect */
+.card-glass {
+  background: var(--panel-glass);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(100, 255, 218, 0.2);
+  border-radius: 8px;
+}
+/* אפקט זוהר לטקסט וניאון לרכיבים */
+.neon-border {
+  border: 1px solid #00f2ff;
+  box-shadow: 0 0 10px rgba(0, 242, 255, 0.5), inset 0 0 5px rgba(0, 242, 255, 0.2);
+}
+
+.incident-card-critical {
+  border-left: 5px solid #ff4d4d;
+  background: rgba(255, 77, 77, 0.1);
+  animation: pulse-red 2s infinite;
+}
+
+@keyframes pulse-red {
+  0% { box-shadow: 0 0 0 0 rgba(255, 77, 77, 0.4); }
+  70% { box-shadow: 0 0 0 10px rgba(255, 77, 77, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 77, 77, 0); }
+}
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 rgba(100, 255, 218, 0.4);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(100, 255, 218, 0.7); }
+  70% { box-shadow: 0 0 0 10px rgba(100, 255, 218, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(100, 255, 218, 0); }
+}

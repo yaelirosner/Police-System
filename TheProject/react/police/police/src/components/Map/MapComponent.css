@@ -1,0 +1,127 @@
+ .map-frame {
+    height: 100%;
+    width: 100%;
+    background: #020c1b;
+    position: relative;
+    border: 1px solid rgba(100, 255, 218, 0.2);
+    box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.5);
+}
+
+.cyber-map-container {
+    height: 100%;
+    width: 100%;
+    background: #020c1b !important;
+}
+
+/* אובייקט הניידת החדש (בלי רקע מרובע של Leaflet) */
+.police-cyber-icon-v2 {
+    background: transparent;
+    border: none;
+}
+
+/* קונטיינר הרכב - מטפל בסיבוב החלק של הניידת */
+.car-marker-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+}
+
+/* ה-SVG של הניידת */
+.cyber-car-svg {
+    filter: drop-shadow(0 0 8px rgba(0, 242, 254, 0.4));
+    transition: all 0.3s ease;
+}
+
+/* מצב חירום: הפעלת אורות סירנה מהבהבים על גוף הרכב והצ'קלקה */
+@keyframes cop-flash-v2 {
+    0%, 49% { 
+        fill: rgba(255, 0, 0, 0.8); 
+        filter: drop-shadow(0 0 12px #ff3333); 
+    }
+    50%, 100% { 
+        fill: rgba(0, 51, 255, 0.8); 
+        filter: drop-shadow(0 0 12px #3333ff); 
+    }
+}
+
+.emergency-active .siren-light-bar {
+    animation: cop-flash-v2 0.3s linear infinite;
+}
+
+/* גלי קול ויזואליים של סירנה מסביב לניידת בזמן תנועה */
+.siren-pulse-ring {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    border: 2px dashed rgba(255, 51, 51, 0.6);
+    border-radius: 50%;
+    animation: siren-expand-v2 1s ease-out infinite;
+    pointer-events: none;
+}
+
+@keyframes siren-expand-v2 {
+    0% { transform: scale(0.5); opacity: 1; }
+    100% { transform: scale(1.6); opacity: 0; }
+}
+
+/* קווים זורמים מהניידת לאירוע */
+.animated-flow-line {
+    stroke-dashoffset: 200;
+    animation: flow 4s linear infinite; /* קצת יותר מהיר בשביל הדרמה */
+    filter: drop-shadow(0 0 6px #00f2fe);
+}
+
+@keyframes flow {
+    to { stroke-dashoffset: 0; }
+}
+
+/* אירוע פועם */
+.incident-marker {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.incident-marker .dot {
+    width: 12px;
+    height: 12px;
+    background: #ff4d4d;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    z-index: 2;
+}
+
+.critical-pulse .ring {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    border: 2px solid #ff4d4d;
+    border-radius: 50%;
+    animation: pulse-ring 1.5s ease-out infinite;
+    z-index: 1;
+}
+
+@keyframes pulse-ring {
+    0% { transform: scale(0.5); opacity: 1; }
+    100% { transform: scale(2.5); opacity: 0; }
+}
+
+/* עיצוב הטוולטיפ הסייברי המקורי שלך */
+.cyber-tooltip {
+    background: rgba(10, 25, 47, 0.95) !important;
+    border: 1px solid #64ffda !important;
+    color: #ccd6f6 !important;
+    font-family: monospace;
+    border-radius: 6px !important;
+    padding: 8px 12px !important;
+}
+
+.tooltip-content {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
